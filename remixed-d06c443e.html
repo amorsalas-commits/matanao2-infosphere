@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matanao II InfoSphere</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #f5c400; --gold-dark: #d4a900; --gold-pale: #fffbea; --gold-light: #fef3b0;
+  --navy: #001f5b; --navy-mid: #003080; --navy-light: #1a4da8;
+  --red: #c0392b; --white: #fff; --off: #f8f9fb; --border: #e5e8ef;
+  --text: #1a2535; --muted: #5a6478;
+  --radius: 10px; --radius-lg: 16px;
+  --shadow: 0 2px 14px rgba(0,31,91,0.10); --shadow-md: 0 6px 28px rgba(0,31,91,0.14);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: var(--off); color: var(--text); }
+
+/* TOPBAR */
+.topbar { background: var(--navy); color: rgba(255,255,255,0.75); font-size: 12px; padding: 5px 28px; display: flex; justify-content: space-between; align-items: center; }
+.topbar a { color: rgba(255,255,255,0.65); text-decoration: none; margin-left: 14px; }
+.topbar a:hover { color: var(--gold); }
+
+/* HEADER */
+header { background: var(--gold); padding: 0 28px; position: sticky; top: 0; z-index: 100; box-shadow: 0 3px 18px rgba(0,0,0,0.15); }
+.header-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.brand-logo { width: 56px; height: 56px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+.brand-text .dept { font-size: 13px; font-weight: 800; color: var(--navy); }
+.brand-text .district { font-size: 11.5px; font-weight: 600; color: var(--navy); opacity: 0.8; }
+.brand-text .tagline { font-size: 11px; font-weight: 500; color: var(--navy-mid); font-style: italic; }
+nav { display: flex; align-items: center; gap: 2px; }
+nav a { color: var(--navy); text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 8px; transition: background 0.12s; white-space: nowrap; }
+nav a:hover, nav a.active { background: rgba(0,31,91,0.1); }
+nav a.active { background: var(--navy); color: var(--gold); }
+.deped-logo-text { font-size: 26px; font-weight: 900; color: var(--navy); letter-spacing: -0.02em; }
+.deped-logo-text span { color: var(--red); }
+
+/* TICKER */
+.ticker { background: var(--navy-mid); color: rgba(255,255,255,0.85); padding: 8px 28px; display: flex; align-items: center; gap: 14px; font-size: 12.5px; overflow: hidden; }
+.ticker-label { background: var(--gold); color: var(--navy); font-weight: 700; font-size: 10.5px; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 4px; white-space: nowrap; text-transform: uppercase; flex-shrink: 0; }
+.ticker-track { flex: 1; overflow: hidden; }
+.ticker-scroll { display: flex; gap: 44px; white-space: nowrap; animation: scroll 45s linear infinite; }
+.ticker-scroll span::before { content: '●'; margin-right: 10px; color: var(--gold); font-size: 7px; vertical-align: 2px; }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* HERO */
+.hero-band { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1a4da8 100%); color: white; padding: 48px 28px 56px; position: relative; overflow: hidden; }
+.hero-band::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-dark), var(--gold)); }
+.hero-inner { max-width: 1280px; margin: 0 auto; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(245,196,0,0.15); border: 1px solid rgba(245,196,0,0.35); color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 14px; }
+.hero-band h1 { font-size: 34px; font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
+.hero-band h1 em { color: var(--gold); font-style: normal; }
+.hero-band .subtitle { font-size: 15px; color: rgba(255,255,255,0.65); margin-bottom: 6px; font-style: italic; }
+.hero-band p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 28px; font-weight: 300; max-width: 700px; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+.btn-gold { background: var(--gold); color: var(--navy); border: none; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; padding: 11px 22px; border-radius: 9px; cursor: pointer; transition: background 0.13s; }
+.btn-gold:hover { background: var(--gold-dark); }
+.btn-outline { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.3); font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; padding: 11px 22px; border-radius: 9px; cursor: pointer; }
+.btn-outline:hover { background: rgba(255,255,255,0.1); }
+.hero-stats { display: flex; gap: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12); }
+.stat-item .stat-num { font-size: 26px; font-weight: 800; color: var(--gold); }
+.stat-item .stat-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* QUICK BUTTONS */
+.page-wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+.quick-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 40px; }
+.quick-buttons-row2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+.qbtn { background: white; border: 2.5px solid var(--gold); border-radius: var(--radius-lg); padding: 22px 18px; text-align: center; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; color: var(--navy); transition: all 0.15s; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px; box-shadow: var(--shadow); }
+.qbtn:hover { background: var(--gold); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.qbtn .qbtn-icon { font-size: 24px; }
+.qbtn .qbtn-sub { font-size: 12px; color: var(--muted); font-weight: 400; }
+.qbtn:hover .qbtn-sub { color: var(--navy); }
+
+/* SECTIONS */
+section { padding: 44px 0; border-bottom: 1px solid var(--border); }
+.sec-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; }
+.sec-header h2 { font-size: 21px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+.sec-header h2::after { content: ''; display: block; width: 32px; height: 3px; background: var(--gold); border-radius: 2px; margin-left: 2px; }
+.see-all { font-size: 13px; font-weight: 600; color: var(--navy-light); text-decoration: none; cursor: pointer; }
+.see-all:hover { text-decoration: underline; }
+
+/* TABLE */
+.table-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+.table-card-header { background: var(--navy); color: white; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+.table-card-header h3 { font-size: 14px; font-weight: 700; }
+.table-card-header span { font-size: 12px; color: rgba(255,255,255,0.6); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+thead th { background: var(--gold-pale); color: var(--navy); font-weight: 700; font-size: 12px; padding: 11px 16px; text-align: left; letter-spacing: 0.03em; text-transform: uppercase; border-bottom: 2px solid var(--gold); }
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--gold-pale); }
+tbody td { padding: 11px 16px; color: var(--text); vertical-align: middle; }
+tbody td:first-child { font-weight: 600; color: var(--navy); }
+
+/* STATUS BADGES */
+.status-badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 6px; cursor: pointer; user-select: none; transition: opacity 0.1s; white-space: nowrap; }
+.status-badge:hover { opacity: 0.8; }
+.s-submitted { background: #e8f7ef; color: #1a7f4b; }
+.s-pending   { background: #fff3e0; color: #a05c00; }
+.s-na        { background: #f0f0f0; color: #888; }
+
+/* INLINE CELL EDITING */
+td[contenteditable="true"] { outline: none; background: #fffbea; box-shadow: inset 0 0 0 2px var(--gold); border-radius: 4px; }
+
+/* FOOTER */
+footer { background: var(--navy); color: rgba(255,255,255,0.7); padding: 40px 28px 22px; }
+.footer-inner { max-width: 1280px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 28px; }
+footer h4 { font-size: 12px; font-weight: 700; color: white; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 12px; }
+footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+footer ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; }
+footer ul li a:hover { color: var(--gold); }
+.footer-brand p { font-size: 13px; line-height: 1.65; margin-top: 10px; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.footer-bottom a { color: rgba(255,255,255,0.45); text-decoration: none; margin-left: 16px; }
+
+/* FLOATING BUTTONS */
+.btt { position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: white; border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 18px; cursor: pointer; box-shadow: var(--shadow-md); z-index: 999; }
+.btt:hover { background: var(--navy-light); }
+
+/* TOAST */
+.toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--navy); color: white; padding: 10px 22px; border-radius: 24px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md); z-index: 9999; opacity: 0; transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* EDIT TOOLBAR */
+.edit-toolbar { position: sticky; top: 72px; z-index: 99; background: var(--navy); color: white; padding: 8px 28px; display: flex; align-items: center; gap: 14px; font-size: 13px; border-bottom: 3px solid var(--gold); }
+.edit-toolbar .badge { background: var(--gold); color: var(--navy); font-weight: 800; font-size: 11px; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.04em; }
+.edit-toolbar .hint { color: rgba(255,255,255,0.55); font-size: 12px; }
+.tbtn { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 7px; cursor: pointer; border: 1.5px solid rgba(255,255,255,0.25); background: transparent; color: white; transition: background 0.12s; margin-left: auto; }
+.tbtn:hover { background: rgba(255,255,255,0.1); }
+.tbtn.primary { background: var(--gold); color: var(--navy); border-color: var(--gold); margin-left: 0; }
+.tbtn.primary:hover { background: var(--gold-dark); }
+
+/* MEMO CARDS */
+.memo-list { display: flex; flex-direction: column; gap: 12px; }
+.memo-card { background: white; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: var(--radius-lg); padding: 16px 20px; display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: start; transition: box-shadow 0.13s; }
+.memo-card:hover { box-shadow: var(--shadow-md); }
+.memo-date .d { font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1; }
+.memo-date .m { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.memo-no { font-size: 11px; font-weight: 700; color: #b08d00; margin-bottom: 3px; letter-spacing: 0.04em; text-transform: uppercase; }
+.memo-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.memo-body { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.memo-tag { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+.tag-gold { background: var(--gold-light); color: #b08d00; }
+.tag-blue { background: #e3f0fd; color: #1565c0; }
+.tag-green { background: #e8f7ef; color: #1a7f4b; }
+.tag-red { background: #fdecea; color: #c0392b; }
+
+/* SIDEBAR */
+.two-col { display: grid; grid-template-columns: 1fr 320px; gap: 28px; }
+.sbar-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px; }
+.sbar-card h3 { font-size: 13.5px; font-weight: 700; color: var(--navy); margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: flex; align-items: center; gap: 8px; }
+.event-row { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.event-row:last-child { border-bottom: none; padding-bottom: 0; }
+.event-dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.event-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.event-date { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.link-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 13px; font-weight: 500; transition: background 0.12s; border-bottom: 1px solid var(--border); }
+.link-item:last-child { border-bottom: none; }
+.link-item:hover { background: var(--gold-pale); color: var(--navy); }
+
+/* ADD ROW BUTTON */
+.add-row-btn { display: block; width: 100%; margin-top: 10px; padding: 10px; background: var(--gold-pale); border: 2px dashed var(--gold); border-radius: 9px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer; transition: background 0.13s; }
+.add-row-btn:hover { background: var(--gold-light); }
+
+@media (max-width: 1024px) { .two-col { grid-template-columns: 1fr; } .footer-top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .quick-buttons, .quick-buttons-row2 { grid-template-columns: 1fr; } .hero-band h1 { font-size: 26px; } .footer-top { grid-template-columns: 1fr; } .topbar { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>📍 Matanao II District, Davao del Sur · DepEd Division of Davao del Sur</span>
+  <div>
+    <a href="https://depeddavaodelsur.com" target="_blank">DepEd Davao del Sur ↗</a>
+    <a href="#">HRIS Portal</a>
+    <a href="#">LIS Portal</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">🏫</div>
+      <div class="brand-text">
+        <div class="dept">DEPARTMENT OF EDUCATION</div>
+        <div class="district">DIVISION OF DAVAO DEL SUR</div>
+        <div class="district">MATANAO II DISTRICT</div>
+        <div class="tagline">Matanao II InfoSphere</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#home" class="active">🏠 Home</a>
+      <a href="#memo">📋 Memoranda</a>
+      <a href="#bosy">📖 Phil IRI</a>
+      <a href="#rma">📈 RMA</a>
+      <a href="#sbm">✅ SBM</a>
+      <a href="#learners">👩‍🎓 Learners</a>
+    </nav>
+    <div class="deped-logo-text">Dep<span>ED</span> 🇵🇭</div>
+  </div>
+</header>
+
+<!-- EDIT TOOLBAR -->
+<div class="edit-toolbar" id="editToolbar" style="display:none;">
+  <span class="badge">✏️ EDIT MODE</span>
+  <span class="hint">Click any cell or name to edit · Click colored badge to cycle status</span>
+  <button class="tbtn primary" onclick="addSchoolRow('iriBody', iriCols)">+ Add IRI School</button>
+  <button class="tbtn primary" onclick="addSchoolRow('rmaBody', rmaCols)">+ Add RMA School</button>
+  <button class="tbtn primary" onclick="addSchoolRow('sbmBody', sbmCols)">+ Add SBM School</button>
+  <button class="tbtn primary" onclick="addSchoolRow('learnersBody', learnerCols)">+ Add Learner Row</button>
+  <button class="tbtn" onclick="toggleEdit()">✕ Exit</button>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="ticker-label">📣 District Updates</span>
+  <div class="ticker-track">
+    <div class="ticker-scroll" id="tickerScroll">
+      <span>BOSY Phil IRI submission deadline – June 15, 2025</span>
+      <span>District Memorandum No. 045 s.2025 – SMEA Q4 Report now due</span>
+      <span>SBM Checklist submission open – all school heads please comply</span>
+      <span>RMA monitoring results for Q3 are now available</span>
+      <span>Number of Learners and Teachers updated for SY 2024–2025</span>
+      <span>BOSY Phil IRI submission deadline – June 15, 2025</span>
+      <span>District Memorandum No. 045 s.2025 – SMEA Q4 Report now due</span>
+      <span>SBM Checklist submission open – all school heads please comply</span>
+      <span>RMA monitoring results for Q3 are now available</span>
+      <span>Number of Learners and Teachers updated for SY 2024–2025</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero-band" id="home">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">🎓 DepEd Davao del Sur – Matanao II District</div>
+    <h1>Matanao II <em>InfoSphere</em></h1>
+    <div class="subtitle">Department of Education · Division of Davao del Sur</div>
+    <p>Your official digital repository for district memoranda, SBM checklists, SMEA templates, Phil IRI results, and all school data — accessible to all DepEd personnel and stakeholders of Matanao II District.</p>
+    <div class="hero-cta">
+      <button class="btn-gold" onclick="scroll2('memo')">📋 View Memoranda</button>
+      <button class="btn-outline" onclick="scroll2('bosy')">📊 BOSY Reports</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Schools</div></div>
+      <div class="stat-item"><div class="stat-num">180+</div><div class="stat-label">Teachers</div></div>
+      <div class="stat-item"><div class="stat-num">4,500+</div><div class="stat-label">Learners</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="page-wrap">
+
+  <!-- QUICK BUTTONS -->
+  <div class="quick-buttons">
+    <a class="qbtn" href="#memo"><div class="qbtn-icon">📋</div><div>District Memorandum</div><div class="qbtn-sub">Official DM releases</div></a>
+    <a class="qbtn" href="#sbm"><div class="qbtn-icon">✅</div><div>SBM Checklist</div><div class="qbtn-sub">School-Based Management</div></a>
+    <a class="qbtn" href="#smea"><div class="qbtn-icon">📝</div><div>SMEA Template</div><div class="qbtn-sub">Self-Monitoring &amp; Evaluation</div></a>
+  </div>
+  <div class="quick-buttons-row2">
+    <a class="qbtn" href="https://depeddavaodelsur.com" target="_blank"><div class="qbtn-icon">🌐</div><div>DepEd Davao del Sur</div><div class="qbtn-sub">Division official website ↗</div></a>
+    <a class="qbtn" href="#learners"><div class="qbtn-icon">👩‍🎓</div><div>Number of Learners and Teachers</div><div class="qbtn-sub">SY 2024–2025 enrollment data</div></a>
+  </div>
+
+  <!-- ══ MEMORANDA ══ -->
+  <section id="memo">
+    <div class="two-col">
+      <div>
+        <div class="sec-header">
+          <h2>📋 District Memoranda</h2>
+          <a class="see-all" href="#">View all →</a>
+        </div>
+        <div class="memo-list">
+          <div class="memo-card"><div class="memo-date"><div class="d">28</div><div class="m">May</div></div><div><div class="memo-no">DM No. 045, s.2025</div><div class="memo-title">Submission of SMEA Q4 Report SY 2024–2025</div><div class="memo-body">All school heads are directed to submit the SMEA Q4 accomplishment report not later than June 5, 2025.</div></div><span class="memo-tag tag-gold">SMEA</span></div>
+          <div class="memo-card"><div class="memo-date"><div class="d">20</div><div class="m">May</div></div><div><div class="memo-no">DM No. 042, s.2025</div><div class="memo-title">Conduct of Phil IRI Post-Test SY 2024–2025</div><div class="memo-body">Phil IRI post-test administration for all grade levels from June 2–6, 2025. Teachers must encode results in the BOSY Phil IRI tool.</div></div><span class="memo-tag tag-blue">Phil IRI</span></div>
+          <div class="memo-card"><div class="memo-date"><div class="d">15</div><div class="m">May</div></div><div><div class="memo-no">DM No. 039, s.2025</div><div class="memo-title">SBM Assessment and Validation Schedule</div><div class="memo-body">District SBM validation will be conducted on June 10–14, 2025. All school heads must ensure all checklist items are accomplished.</div></div><span class="memo-tag tag-green">SBM</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="sbar-card">
+          <h3>📅 Key Deadlines</h3>
+          <div class="event-row"><div class="event-dot" style="background:#c0392b;"></div><div><div class="event-name">SMEA Q4 Report</div><div class="event-date">June 5, 2025</div></div></div>
+          <div class="event-row"><div class="event-dot" style="background:#1565c0;"></div><div><div class="event-name">Phil IRI Post-Test</div><div class="event-date">June 2–6, 2025</div></div></div>
+          <div class="event-row"><div class="event-dot" style="background:#1a7f4b;"></div><div><div class="event-name">SBM Validation</div><div class="event-date">June 10–14, 2025</div></div></div>
+          <div class="event-row"><div class="event-dot" style="background:var(--gold-dark);"></div><div><div class="event-name">Graduation Ceremonies</div><div class="event-date">June 18–19, 2025</div></div></div>
+        </div>
+        <div class="sbar-card">
+          <h3>🔗 Quick Links</h3>
+          <a class="link-item" href="https://lms.deped.gov.ph" target="_blank">🎓 DepEd LMS</a>
+          <a class="link-item" href="https://hris.deped.gov.ph" target="_blank">👤 HRIS Portal</a>
+          <a class="link-item" href="https://lis.deped.gov.ph" target="_blank">📊 LIS Portal</a>
+          <a class="link-item" href="https://depeddavaodelsur.com" target="_blank">🌐 Division Website</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BOSY PHIL IRI ══ -->
+  <section id="bosy">
+    <div class="sec-header">
+      <h2>📖 BOSY Phil IRI Results</h2>
+      <a class="see-all" href="#">Download full report →</a>
+    </div>
+    <div class="table-card">
+      <div class="table-card-header"><h3>Per-School Phil IRI Submission Status</h3><span>SY 2024–2025 · Updated May 28, 2025</span></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>#</th><th>School Name</th><th>School ID</th><th>Pre-Test</th><th>Post-Test</th><th>Frustration %</th><th>Instructional %</th><th>Independent %</th><th>Status</th></tr></thead>
+          <tbody id="iriBody">
+            <tr><td>1</td><td>Bagong Silang ES</td><td>123456</td><td>✔</td><td>✔</td><td>18%</td><td>47%</td><td>35%</td><td><span class="status-badge s-submitted" onclick="cycleStatus(this)">Submitted</span></td></tr>
+            <tr><td>2</td><td>Cabligan ES</td><td>123457</td><td>✔</td><td>—</td><td>22%</td><td>51%</td><td>27%</td><td><span class="status-badge s-pending" onclick="cycleStatus(this)">Pending</span></td></tr>
+            <tr><td>3</td><td>Don Manuel ES</td><td>123458</td><td>✔</td><td>✔</td><td>15%</td><td>44%</td><td>41%</td><td><span class="status-badge s-submitted" onclick="cycleStatus(this)">Submitted</span></td></tr>
+            <tr><td>4</td><td>Laperas ES</td><td>123459</td><td>✔</td><td>✔</td><td>20%</td><td>49%</td><td>31%</td><td><span class="status-badge s-submitted" onclick="cycleStatus(this)">Submitted</span></td></tr>
+            <tr><td>5</td><td>Limot ES</td><td>123460</td><td>✔</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="status-badge s-pending" onclick="cycleStatus(this)">Pending</span></td></tr>
+            <tr><td>6</td><td>Matanao Central ES</td><td>123461</td><td>✔</td><td>✔</td><td>12%</td><td>42%</td><td>46%</td><td><span class="status-badge s-submitted" onclick="cycleStatus(this)">Submitted</span></td></tr>
+            <tr><td>7</td><td>New Katipunan ES</td><td>123462</td><td>✔</td><td>✔</td><td>19%</td><td>50%</td><td>31%</td><td><span class="status-badge s-submitted" onclick="cycleStatus(this)">Submitted</span></td></tr>
+            <tr><td>8</td><td>Pag-asa ES</td><td>123463</td><td>✔</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="status-badge s-pending" onclick="cycleStatus(this)">Pending</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BOSY RMA ══ -->
+  <section id="rma">
+    <div class="sec-header">
+      <h2>📈 BOSY RMA</h2>
+      <a class="see-all" href="#">Full RMA report →</a>
+    </div>
+    <div class="table-card">
+      <div class="table-card-header"><h3>RMA School Compliance Summary</h3><span>Q3 Results · Updated May 2025</span></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>#</th><th>School Name</th><th>Curriculum</th><th>Assessment</th><th>L&amp;D Plan</th><th>SIP</th><th>Overall Rating</th><th>Status</th></tr></thead>
+          <tbody id="rmaBody">
+            <tr><td>1</td><td>Bagong Silang ES</td><td>4.2</td><td>4.5</td><td>4.0</td><td>4.3</td><td><strong>4.25</strong></td><td><span class="status-badge s-submitted" onclick="cycleStatus(this)">Compliant</span></td></tr>
+            <tr><td>2</td><td>Cabligan ES</td><td>3.8</td><td>3.9</td><td>3.7</td><td>3.8</td><td><strong>3.80</strong></td><td><span class="status-badge s-pending" onclick="cycleStatus(this)">For Review</span></td></tr>
+            <tr><td>3</td><td>Don Manuel ES</td><td>4.5</td><td>4.6</td><td>4.4</td><td>4.5</td><td><strong>4.50</strong></td><td><span class="status-badge s-submitted" onclick="cycleStatus(this)">Compliant</span></td></tr>
+            <tr><td>4</td><td>Laperas ES</td><td>4.0</td><td>4.1</td><td>3.9</td><td>4.0</td><td><strong>4.00</strong></td><td><span class="status-badge s-submitted" onclick="cycleStatus(this)">Compliant</span></td></tr>
+            <tr><td>5</td><td>Matanao Central ES</td><td>4.7</td><td>4.8</td><td>4.6</td><td>4.7</td><td><strong>4.70</strong></td><td><span class="status-badge s-submitted" onclick="cycleStatus(this)">Compliant</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SBM ══ -->
+  <section id="sbm">
+    <div class="sec-header">
+      <h2>✅ SBM Checklist</h2>
+      <a class="see-all" href="#">Download SBM Checklist →</a>
+    </div>
+    <div class="table-card">
+      <div class="table-card-header"><h3>SBM Submission Monitoring</h3><span>Validation: June 10–14, 2025</span></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>#</th><th>School</th><th>Plus Factors</th><th>Core Indicators</th><th>Self-Assessment</th><th>Documents</th><th>Status</th></tr></thead>
+          <tbody id="sbmBody">
+            <tr><td>1</td><td>Bagong Silang ES</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td><span class="status-badge s-submitted" onclick="cycleStatus(this)">Complete</span></td></tr>
+            <tr><td>2</td><td>Cabligan ES</td><td>✔</td><td>✔</td><td>—</td><td>—</td><td><span class="status-badge s-pending" onclick="cycleStatus(this)">Incomplete</span></td></tr>
+            <tr><td>3</td><td>Don Manuel ES</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td><span class="status-badge s-submitted" onclick="cycleStatus(this)">Complete</span></td></tr>
+            <tr><td>4</td><td>Laperas ES</td><td>✔</td><td>—</td><td>—</td><td>—</td><td><span class="status-badge s-pending" onclick="cycleStatus(this)">Incomplete</span></td></tr>
+            <tr><td>5</td><td>Matanao Central ES</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td><span class="status-badge s-submitted" onclick="cycleStatus(this)">Complete</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SMEA ══ -->
+  <section id="smea">
+    <div class="sec-header"><h2>📝 SMEA Templates</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;">
+      <div class="memo-card" style="display:flex;gap:12px;align-items:flex-start;grid-template-columns:unset;"><div style="font-size:30px;">📄</div><div><div class="memo-no">SMEA Q1</div><div class="memo-title">First Quarter SMEA Report Form</div><button style="margin-top:8px;font-family:Inter,sans-serif;font-size:12px;font-weight:700;padding:6px 14px;border-radius:7px;background:var(--navy);color:white;border:none;cursor:pointer;">⬇ Download</button></div></div>
+      <div class="memo-card" style="display:flex;gap:12px;align-items:flex-start;grid-template-columns:unset;"><div style="font-size:30px;">📄</div><div><div class="memo-no">SMEA Q2</div><div class="memo-title">Second Quarter SMEA Report Form</div><button style="margin-top:8px;font-family:Inter,sans-serif;font-size:12px;font-weight:700;padding:6px 14px;border-radius:7px;background:var(--navy);color:white;border:none;cursor:pointer;">⬇ Download</button></div></div>
+      <div class="memo-card" style="display:flex;gap:12px;align-items:flex-start;grid-template-columns:unset;"><div style="font-size:30px;">📄</div><div><div class="memo-no">SMEA Q3</div><div class="memo-title">Third Quarter SMEA Report Form</div><button style="margin-top:8px;font-family:Inter,sans-serif;font-size:12px;font-weight:700;padding:6px 14px;border-radius:7px;background:var(--navy);color:white;border:none;cursor:pointer;">⬇ Download</button></div></div>
+      <div class="memo-card" style="display:flex;gap:12px;align-items:flex-start;grid-template-columns:unset;"><div style="font-size:30px;">📄</div><div><div class="memo-no">SMEA Q4</div><div class="memo-title">Fourth Quarter SMEA Report Form</div><button style="margin-top:8px;font-family:Inter,sans-serif;font-size:12px;font-weight:700;padding:6px 14px;border-radius:7px;background:var(--navy);color:white;border:none;cursor:pointer;">⬇ Download</button></div></div>
+    </div>
+  </section>
+
+  <!-- ══ LEARNERS & TEACHERS ══ -->
+  <section id="learners">
+    <div class="sec-header"><h2>👩‍🎓 Number of Learners and Teachers</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px;">
+      <div style="background:var(--gold);border-radius:var(--radius-lg);padding:20px;text-align:center;box-shadow:var(--shadow);"><div style="font-size:26px;">👩‍🎓</div><div style="font-size:28px;font-weight:800;color:var(--navy);">4,512</div><div style="font-size:11px;font-weight:600;color:var(--navy-mid);text-transform:uppercase;letter-spacing:.04em;margin-top:4px;">Total Learners</div></div>
+      <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;text-align:center;box-shadow:var(--shadow);"><div style="font-size:26px;">👩‍🏫</div><div style="font-size:28px;font-weight:800;color:var(--navy);">183</div><div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:4px;">Teachers</div></div>
+      <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;text-align:center;box-shadow:var(--shadow);"><div style="font-size:26px;">🏫</div><div style="font-size:28px;font-weight:800;color:var(--navy);">12</div><div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:4px;">Schools</div></div>
+      <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;text-align:center;box-shadow:var(--shadow);"><div style="font-size:26px;">👦</div><div style="font-size:28px;font-weight:800;color:var(--navy);">52%</div><div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:4px;">Male Learners</div></div>
+    </div>
+    <div class="table-card">
+      <div class="table-card-header"><h3>Per-School Enrollment Data</h3><span>SY 2024–2025 · As of May 2025</span></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>#</th><th>School Name</th><th>Male</th><th>Female</th><th>Total Learners</th><th>Teachers</th><th>Kinder</th><th>Gr. 1–3</th><th>Gr. 4–6</th></tr></thead>
+          <tbody id="learnersBody">
+            <tr><td>1</td><td>Bagong Silang ES</td><td>185</td><td>178</td><td><strong>363</strong></td><td>14</td><td>52</td><td>168</td><td>143</td></tr>
+            <tr><td>2</td><td>Cabligan ES</td><td>210</td><td>198</td><td><strong>408</strong></td><td>16</td><td>61</td><td>189</td><td>158</td></tr>
+            <tr><td>3</td><td>Don Manuel ES</td><td>145</td><td>139</td><td><strong>284</strong></td><td>11</td><td>43</td><td>131</td><td>110</td></tr>
+            <tr><td>4</td><td>Laperas ES</td><td>160</td><td>152</td><td><strong>312</strong></td><td>12</td><td>48</td><td>144</td><td>120</td></tr>
+            <tr><td>5</td><td>Limot ES</td><td>198</td><td>190</td><td><strong>388</strong></td><td>15</td><td>58</td><td>179</td><td>151</td></tr>
+            <tr><td>6</td><td>Matanao Central ES</td><td>312</td><td>298</td><td><strong>610</strong></td><td>24</td><td>91</td><td>281</td><td>238</td></tr>
+            <tr><td>7</td><td>New Katipunan ES</td><td>172</td><td>165</td><td><strong>337</strong></td><td>13</td><td>51</td><td>156</td><td>130</td></tr>
+            <tr><td>8</td><td>Pag-asa ES</td><td>188</td><td>180</td><td><strong>368</strong></td><td>14</td><td>55</td><td>170</td><td>143</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-wrap -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:12px;"><div style="font-size:30px;">🏫</div><div><div style="color:white;font-weight:800;font-size:15px;">Matanao II InfoSphere</div><div style="font-size:12px;color:rgba(255,255,255,0.5);">DepEd Division of Davao del Sur</div></div></div>
+        <p>Official digital repository of Matanao II District, Department of Education, Division of Davao del Sur.</p>
+      </div>
+      <div><h4>Repository</h4><ul><li><a href="#memo">District Memoranda</a></li><li><a href="#sbm">SBM Checklist</a></li><li><a href="#smea">SMEA Template</a></li><li><a href="#bosy">Phil IRI Results</a></li><li><a href="#rma">BOSY RMA</a></li></ul></div>
+      <div><h4>Data</h4><ul><li><a href="#learners">Learner Count</a></li><li><a href="#schools">School Directory</a></li></ul></div>
+      <div><h4>DepEd Links</h4><ul><li><a href="https://depeddavaodelsur.com" target="_blank">Division Website</a></li><li><a href="https://deped.gov.ph" target="_blank">DepEd Central</a></li><li><a href="https://hris.deped.gov.ph" target="_blank">HRIS Portal</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Matanao II District · DepEd Division of Davao del Sur</span>
+      <div><a href="#">Privacy</a><a href="#">Accessibility</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- EDIT TOGGLE BUTTON -->
+<button id="editBtn" onclick="toggleEdit()" style="position:fixed;bottom:24px;left:24px;background:var(--gold);color:var(--navy);border:none;font-family:Inter,sans-serif;font-size:13px;font-weight:700;padding:10px 20px;border-radius:24px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,0.18);z-index:998;transition:all 0.13s;">✏️ Edit Tables</button>
+
+<script>
+// ── STATUS CYCLE (always works, even outside edit mode) ──
+const cycles = {
+  iri:     [['s-submitted','Submitted'],['s-pending','Pending'],['s-na','N/A']],
+  rma:     [['s-submitted','Compliant'],['s-pending','For Review'],['s-na','N/A']],
+  sbm:     [['s-submitted','Complete'],['s-pending','Incomplete'],['s-na','N/A']],
+  default: [['s-submitted','Submitted'],['s-pending','Pending'],['s-na','N/A']]
+};
+function getSection(el) {
+  const sec = el.closest('section');
+  if (!sec) return 'default';
+  const id = sec.id;
+  if (id === 'bosy') return 'iri';
+  if (id === 'rma') return 'rma';
+  if (id === 'sbm') return 'sbm';
+  return 'default';
+}
+function cycleStatus(el) {
+  const key = getSection(el);
+  const opts = cycles[key];
+  const cur = opts.findIndex(o => el.classList.contains(o[0]));
+  const next = opts[(cur + 1) % opts.length];
+  opts.forEach(o => el.classList.remove(o[0]));
+  el.classList.add(next[0]);
+  el.textContent = next[1];
+  toast('Status → ' + next[1]);
+}
+
+// ── EDIT MODE ──
+let editing = false;
+
+// Column configs for "add row"
+const iriCols     = ['School Name','School ID','Pre-Test','Post-Test','Frustration %','Instructional %','Independent %'];
+const rmaCols     = ['School Name','Curriculum','Assessment','L&D Plan','SIP','Overall Rating'];
+const sbmCols     = ['School','Plus Factors','Core Indicators','Self-Assessment','Documents'];
+const learnerCols = ['School Name','Male','Female','Total Learners','Teachers','Kinder','Gr. 1–3','Gr. 4–6'];
+
+function toggleEdit() {
+  editing = !editing;
+  const toolbar = document.getElementById('editToolbar');
+  const btn = document.getElementById('editBtn');
+  toolbar.style.display = editing ? 'flex' : 'none';
+  btn.textContent = editing ? '👁 View Mode' : '✏️ Edit Tables';
+  btn.style.background = editing ? 'var(--navy)' : 'var(--gold)';
+  btn.style.color = editing ? 'white' : 'var(--navy)';
+
+  // Make all tbody tds editable (except status column)
+  ['iriBody','rmaBody','sbmBody','learnersBody'].forEach(id => {
+    const tbody = document.getElementById(id);
+    if (!tbody) return;
+    tbody.querySelectorAll('td').forEach(td => {
+      if (td.querySelector('.status-badge')) return; // skip status cells
+      td.contentEditable = editing ? 'true' : 'false';
+    });
+  });
+  if (editing) toast('Edit mode ON · Click any cell to edit · Click status badge to change it');
+}
+
+// ── ADD ROW ──
+function addSchoolRow(tbodyId, cols) {
+  const tbody = document.getElementById(tbodyId);
+  if (!tbody) return;
+  const rowCount = tbody.querySelectorAll('tr').length + 1;
+  const tr = document.createElement('tr');
+
+  // Row number
+  const numTd = document.createElement('td');
+  numTd.textContent = rowCount;
+  tr.appendChild(numTd);
+
+  // Data cells
+  cols.forEach((col, i) => {
+    const td = document.createElement('td');
+    td.contentEditable = 'true';
+    td.textContent = i === 0 ? 'New School ES' : '—';
+    tr.appendChild(td);
+  });
+
+  // Status cell
+  const statusTd = document.createElement('td');
+  const key = tbodyId === 'iriBody' ? 'iri' : tbodyId === 'rmaBody' ? 'rma' : tbodyId === 'sbmBody' ? 'sbm' : 'default';
+  const first = cycles[key][0];
+  statusTd.innerHTML = `<span class="status-badge ${first[0]}" onclick="cycleStatus(this)">${first[1]}</span>`;
+  tr.appendChild(statusTd);
+
+  tbody.appendChild(tr);
+  toast('Row added — click cells to edit, click status to change it');
+
+  // Scroll to new row
+  tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // Focus first editable cell
+  const firstEditable = tr.querySelector('td[contenteditable="true"]');
+  if (firstEditable) firstEditable.focus();
+}
+
+// ── TOAST ──
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// ── NAV ACTIVE ──
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
+window.addEventListener('scroll', () => {
+  let cur = 'home';
+  ['home','memo','bosy','rma','sbm','smea','learners'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) cur = id;
+  });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+});
+
+// ── SCROLL HELPER ──
+function scroll2(id) { document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+
+// Ticker loop
+const ts = document.getElementById('tickerScroll');
+if (ts) ts.innerHTML += ts.innerHTML;
+</script>
+</body>
+</html>
